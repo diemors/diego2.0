@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Refeições Interativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A single-page application with a top navigation bar of buttons, one for each day in the meal plan. Clicking a button reveals the meal plan for that specific day, displayed as a series of cards (one for each meal). This structure provides quick, intuitive access to any day's plan without scrolling, making it more user-friendly than a linear document. -->
+    <!-- Visualization & Content Choices: Report Info: Daily meal descriptions. -> Goal: Inform & Organize. -> Presentation Method: A card-based layout for each day's five meals, with simple icons for visual distinction. Navigation is handled by a button bar. -> Interaction: Users click a date button to instantly switch the displayed content to that day's meal plan. -> Justification: This is the most direct and effective way to present this textual information interactively. Charts are not applicable as there is no quantitative data. The card layout neatly segments information for readability. -> Library/Method: Vanilla JavaScript for hide/show logic and Tailwind CSS for styling. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-button {
+            transition: all 0.3s ease;
+        }
+        .nav-button.active {
+            background-color: #a5b4fc; /* indigo-300 */
+            color: #1e1b4b; /* indigo-900 */
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-indigo-600">Meu Plano de Refeições Semanal</h1>
+            <p class="text-md text-gray-600 mt-2">Navegue pelos dias para ver seu cardápio personalizado.</p>
+        </header>
+
+        <nav class="flex flex-wrap justify-center gap-2 mb-8">
+            <button class="nav-button py-2 px-4 rounded-lg bg-white shadow-sm hover:bg-gray-200" data-day="2025-09-09">09/09 (Ter)</button>
+            <button class="nav-button py-2 px-4 rounded-lg bg-white shadow-sm hover:bg-gray-200" data-day="2025-09-10">10/09 (Qua)</button>
+            <button class="nav-button py-2 px-4 rounded-lg bg-white shadow-sm hover:bg-gray-200" data-day="2025-09-11">11/09 (Qui)</button>
+            <button class="nav-button py-2 px-4 rounded-lg bg-white shadow-sm hover:bg-gray-200" data-day="2025-09-12">12/09 (Sex)</button>
+            <button class="nav-button py-2 px-4 rounded-lg bg-white shadow-sm hover:bg-gray-200" data-day="2025-09-15">15/09 (Seg)</button>
+            <button class="nav-button py-2 px-4 rounded-lg bg-white shadow-sm hover:bg-gray-200" data-day="2025-09-16">16/09 (Ter)</button>
+            <button class="nav-button py-2 px-4 rounded-lg bg-white shadow-sm hover:bg-gray-200" data-day="2025-09-17">17/09 (Qua)</button>
+            <button class="nav-button py-2 px-4 rounded-lg bg-white shadow-sm hover:bg-gray-200" data-day="2025-09-18">18/09 (Qui)</button>
+            <button class="nav-button py-2 px-4 rounded-lg bg-white shadow-sm hover:bg-gray-200" data-day="2025-09-19">19/09 (Sex)</button>
+        </nav>
+
+        <main>
+            <div id="day-2025-09-09" class="day-plan hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">☕</span>Café da manhã</h3>
+                        <p>Pão integral recheado com requeijão, queijo e 2 ovos mexidos, acompanhado de 100g de melão.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍽️</span>Almoço</h3>
+                        <p>Prato principal com 1 concha de feijão, 100g de arroz, 150g de frango, 100g de legumes cozidos e salada crua à vontade.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍎</span>Lanche da tarde</h3>
+                        <p>Fruta picada (banana ou maçã) com 1 iogurte zero açúcar e 1 colher de sopa de farelo de aveia.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍲</span>Jantar</h3>
+                        <p>1 Rap10 integral recheado com 3 ovos, 1 colher de sopa de requeijão light e salada à vontade.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🌙</span>Ceia</h3>
+                        <p>1 iogurte zero com 1 banana e 1 colher de sopa de farelo de aveia.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="day-2025-09-10" class="day-plan hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🥤</span>Café da manhã</h3>
+                        <p>Vitamina de morango (200ml de leite, 6 morangos, 30g de whey protein e 1 colher de sopa de farelo de aveia).</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍝</span>Almoço</h3>
+                        <p>Macarrão integral (100g) com 120g de carne moída, molho de tomate, 100g de legumes e salada crua à vontade.</p>
+                    </div>
+                     <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🧁</span>Lanche da tarde</h3>
+                        <p>Bolinho de micro-ondas (1 ovo, 1 banana, 1 colher de farelo de aveia e cacau em pó).</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍳</span>Jantar</h3>
+                        <p>Vitamina (200ml de leite desnatado, 1 dose de whey, maçã) e uma crepioca (2 ovos, 2 colheres de tapioca) com 1 fatia de queijo mussarela.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🌙</span>Ceia</h3>
+                        <p>Vitamina proteica (200ml de leite, 1 dose de whey protein e morango).</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="day-2025-09-11" class="day-plan hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🥣</span>Café da manhã</h3>
+                        <p>1 pote de iogurte natural com 6 morangos, 1 colher de farelo de aveia e 2 ovos cozidos.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍛</span>Almoço</h3>
+                        <p>Strogonoff saudável (150g de frango em cubos, molho de tomate e iogurte natural) com 100g de arroz integral e salada crua à vontade.</p>
+                    </div>
+                     <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🥪</span>Lanche da tarde</h3>
+                        <p>Sanduíche com 2 fatias de pão integral e patê de atum (100g), acompanhado de 1 pera.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍲</span>Jantar</h3>
+                        <p>Refeição completa com 80g de arroz, 1 concha de lentilha (80g), 120g de carne bovina, 120g de legumes e salada à vontade.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🌙</span>Ceia</h3>
+                        <p>1 iogurte zero com 1 banana e 1 colher de sopa de farelo de aveia.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="day-2025-09-12" class="day-plan hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">☕</span>Café da manhã</h3>
+                        <p>1 Rap10 integral com patê de frango (100g), acompanhado de café com leite (200ml) e 6 morangos.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🥔</span>Almoço</h3>
+                        <p>Batata sauté (180g) com 150g de frango e salada à vontade.</p>
+                    </div>
+                     <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🥛</span>Lanche da tarde</h3>
+                        <p>"Nescau saudável" (200ml de leite com cacau) e 2 fatias de pão integral com patê de ovo.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🌯</span>Jantar</h3>
+                        <p>1 Rap10 integral recheado com 120g de carne, 1 fatia de queijo mussarela e salada à vontade.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🌙</span>Ceia</h3>
+                        <p>Vitamina proteica (200ml de leite, 1 dose de whey protein e maçã).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="day-2025-09-15" class="day-plan hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">☕</span>Café da manhã</h3>
+                        <p>Pão integral recheado com requeijão, queijo e 2 ovos mexidos, acompanhado de 1 pera.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍽️</span>Almoço</h3>
+                        <p>Prato principal com 1 concha de feijão, 100g de arroz, 150g de frango, 100g de legumes cozidos e salada crua à vontade.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🥭</span>Lanche da tarde</h3>
+                        <p>Fruta picada (mamão) com 1 iogurte zero açúcar e 1 colher de sopa de farelo de aveia.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍳</span>Jantar</h3>
+                        <p>Vitamina (200ml de leite desnatado, 1 dose de whey, maracujá) e uma crepioca com 1 fatia de queijo mussarela.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🌙</span>Ceia</h3>
+                        <p>1 iogurte zero com 1 banana e 1 colher de sopa de farelo de aveia.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="day-2025-09-16" class="day-plan hidden">
+                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🥤</span>Café da manhã</h3>
+                        <p>Vitamina de morango (200ml de leite, 6 morangos, 30g de whey protein e 1 colher de sopa de farelo de aveia).</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍛</span>Almoço</h3>
+                        <p>Strogonoff saudável (150g de carne em cubos, molho de tomate e iogurte natural) com 100g de arroz integral e salada crua à vontade.</p>
+                    </div>
+                     <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🧁</span>Lanche da tarde</h3>
+                        <p>Bolinho de micro-ondas (1 ovo, 1 banana, 1 colher de farelo de aveia e cacau em pó).</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍲</span>Jantar</h3>
+                        <p>Refeição completa com 80g de arroz, 1 concha de lentilha (80g), 150g de frango, 120g de legumes e salada à vontade.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🌙</span>Ceia</h3>
+                        <p>Vitamina proteica (200ml de leite, 1 dose de whey protein e morango).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="day-2025-09-17" class="day-plan hidden">
+                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🥣</span>Café da manhã</h3>
+                        <p>1 pote de iogurte natural com 100g de mamão, 1 colher de farelo de aveia e 2 ovos mexidos.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍝</span>Almoço</h3>
+                        <p>Macarrão integral (100g) com 150g de frango, molho de tomate, 100g de legumes e salada crua à vontade.</p>
+                    </div>
+                     <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🥪</span>Lanche da tarde</h3>
+                        <p>Sanduíche com 2 fatias de pão integral e patê de frango (100g), acompanhado de 100g de melão.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🌯</span>Jantar</h3>
+                        <p>1 Rap10 integral recheado com 3 ovos, 1 colher de sopa de requeijão light e salada à vontade.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🌙</span>Ceia</h3>
+                        <p>1 iogurte zero com 1 banana e 1 colher de sopa de farelo de aveia.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="day-2025-09-18" class="day-plan hidden">
+                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">☕</span>Café da manhã</h3>
+                        <p>1 Rap10 integral com patê de atum (100g), acompanhado de café com leite (200ml) e 6 morangos.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🥔</span>Almoço</h3>
+                        <p>Batata sauté (180g) com 3 ovos e salada à vontade.</p>
+                    </div>
+                     <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🥛</span>Lanche da tarde</h3>
+                        <p>"Nescau saudável" (200ml de leite com cacau) e 2 fatias de pão integral com patê de ovo.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍳</span>Jantar</h3>
+                        <p>Vitamina (200ml de leite desnatado, 30g de aveia, maçã) e uma crepioca com 1 fatia de queijo mussarela.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🌙</span>Ceia</h3>
+                        <p>Vitamina proteica (200ml de leite, 1 dose de whey protein e maracujá).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="day-2025-09-19" class="day-plan hidden">
+                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">☕</span>Café da manhã</h3>
+                        <p>Pão integral recheado com requeijão, queijo e 2 ovos mexidos, acompanhado de 100g de mamão.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍽️</span>Almoço</h3>
+                        <p>Prato principal com 1 concha de lentilha, 100g de arroz, 120g de carne bovina, 100g de legumes cozidos e salada crua à vontade.</p>
+                    </div>
+                     <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍎</span>Lanche da tarde</h3>
+                        <p>Fruta picada (maçã) com 1 iogurte zero açúcar e 1 colher de sopa de farelo de aveia.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🍲</span>Jantar</h3>
+                        <p>Refeição completa com 80g de arroz, 1 concha de feijão (80g), 150g de frango, 120g de legumes e salada à vontade.</p>
+                    </div>
+                    <div class="meal-card bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-semibold mb-3 text-indigo-500 flex items-center"><span class="mr-3 text-2xl">🌙</span>Ceia</h3>
+                        <p>1 iogurte zero com 1 banana e 1 colher de sopa de farelo de aveia.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navButtons = document.querySelectorAll('.nav-button');
+            const dayPlans = document.querySelectorAll('.day-plan');
+
+            function showDay(day) {
+                dayPlans.forEach(plan => {
+                    plan.classList.add('hidden');
+                });
+                
+                navButtons.forEach(button => {
+                    button.classList.remove('active');
+                });
+
+                const planToShow = document.getElementById(`day-${day}`);
+                if (planToShow) {
+                    planToShow.classList.remove('hidden');
+                }
+                
+                const activeButton = document.querySelector(`.nav-button[data-day="${day}"]`);
+                if(activeButton) {
+                    activeButton.classList.add('active');
+                }
+            }
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const day = button.getAttribute('data-day');
+                    showDay(day);
+                });
+            });
+
+            showDay('2025-09-09');
+        });
+    </script>
+
+</body>
+</html>
